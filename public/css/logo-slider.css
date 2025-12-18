@@ -1,0 +1,28 @@
+.wsls-slider{margin:20px auto;max-width:100%;position:relative}
+.wsls-slide{padding:var(--wsls-gutter,8px);box-sizing:border-box}
+.wsls-slide-inner{width:100%;height:var(--wsls-box-h,120px);margin:0 auto;background:#fff;border:1px solid #e5e5e5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.05);transition:transform .2s ease,box-shadow .2s ease}
+.wsls-slide-inner img{max-width:100%;max-height:100%;object-fit:contain;padding:clamp(2px, calc(var(--wsls-box-h,120px) / 18), 14px);display:block;transition:transform .2s ease, filter .2s ease}
+
+/* Animations */
+.wsls-anim-none .wsls-slide-inner:hover img{transform:none}
+.wsls-anim-scale .wsls-slide-inner:hover img{transform:scale(1.06)}
+.wsls-anim-float .wsls-slide-inner:hover{transform:translateY(-4px)}
+.wsls-anim-grayscale .wsls-slide-inner img{filter:grayscale(100%)} .wsls-anim-grayscale .wsls-slide-inner:hover img{filter:grayscale(0%)}
+.wsls-anim-glow .wsls-slide-inner:hover{box-shadow:0 6px 18px rgba(0,0,0,.15)}
+
+/* Arrows (frontend) */
+.wsls-slider{overflow:visible}
+.wsls-slider .slick-prev,.wsls-slider .slick-next{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:9999px;background:rgba(15,23,42,.92);border:none;box-shadow:0 4px 14px rgba(0,0,0,.18);text-indent:-9999px;overflow:hidden}
+.wsls-slider .slick-prev{left:-22px}.wsls-slider .slick-next{right:-22px}
+.wsls-slider .slick-prev:before,.wsls-slider .slick-next:before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border:3px solid #fff;border-top:0;border-right:0;transform:translate(-40%,-50%) rotate(45deg)}
+.wsls-slider .slick-next:before{transform:translate(-60%,-50%) rotate(-135deg)}
+
+/* v1.4.6 — Frontend arrow centering hard fix */
+.wsls-slider.slick-initialized .slick-prev,
+.wsls-slider.slick-initialized .slick-next{
+  top:50% !important;
+  bottom:auto !important;
+  transform:translateY(-50%) !important;
+  margin-top:0 !important;
+  line-height:0;
+}
