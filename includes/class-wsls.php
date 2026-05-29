@@ -23,8 +23,8 @@ class WSLS {
         // Frontend hooks.
         add_action( 'wp_enqueue_scripts', [ $public, 'enqueue_assets' ] );
 
-        // Shortcodes (primary + legacy alias).
+        // Shortcodes: documented shortcode plus prefixed alias for compatibility.
+        add_shortcode( 'logo_slider', [ $public, 'render_slider' ] );
         add_shortcode( 'wsls_slider', [ $public, 'render_slider' ] );
-        
     }
 }
